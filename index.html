@@ -2,16 +2,113 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <title>Wireshark Test Sahifa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireshark Test Portal</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f8fafc;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid #334155;
+      width: 320px;
+    }
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #38bdf8;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0369a1;
+    }
+    .welcome-box {
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #6ee7b7;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 16px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-  <h2>Wireshark Login Test</h2>
-  <form method="GET" action="">
-    <label>Login:</label>
-    <input type="text" name="username" value="bekzod_test"><br><br>
-    <label>Parol:</label>
-    <input type="password" name="password" value="parol123"><br><br>
-    <button type="submit">Yuborish</button>
-  </form>
+  <div class="card" id="app"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const user = params.get('username');
+    const pass = params.get('password');
+    const app = document.getElementById('app');
+
+    if (user && pass) {
+      app.innerHTML = `
+        <div class="welcome-box">
+          <div class="badge">Tizimga kirildi</div>
+          <h2>Xush kelibsiz, ${user}!</h2>
+          <p style="color:#94a3b8; font-size:14px;">So‘rov muvaffaqiyatli yuborildi. Endi Wireshark oynasidagi paketlarni tekshirishingiz mumkin.</p>
+          <a class="back-btn" href="index.html">← Ortga qaytish</a>
+        </div>
+      `;
+    } else {
+      app.innerHTML = `
+        <h2>Tizimga kirish</h2>
+        <form method="GET" action="">
+          <label for="username">Login</label>
+          <input type="text" id="username" name="username" placeholder="Loginni kiriting" required>
+          <label for="password">Parol</label>
+          <input type="password" id="password" name="password" placeholder="Parolni kiriting" required>
+          <button type="submit">Kirish</button>
+        </form>
+      `;
+    }
+  </script>
 </body>
 </html>
